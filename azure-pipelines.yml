@@ -79,7 +79,7 @@ stages:
         docker system prune -af
       displayName: 'Cleanup Docker space'  
     
-    # 9. FIXED: Build Dev Image using native Bash
+    # 9.  Build prod Image
     - bash: |
         export DOCKER_BUILDKIT=1
         docker build \
@@ -88,7 +88,7 @@ stages:
           -t $(devImageName):moorings_prod_latest \
           -t $(devImageName):moorings_prod_$(tagDate)-$(shortSha) \
           -f $(Build.SourcesDirectory)/dockerprod/Dockerfile .
-      displayName: 'Docker Build Dev Image'      
+      displayName: 'Docker Build Prod Image'      
     
     # 10. Purge images
     - script: |
