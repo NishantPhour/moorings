@@ -56,7 +56,7 @@ phonenumbers==8.12.15
 psycopg2-binary>=2.9.4
 python-decouple==3.8
 numpy==1.26.3
-oauthlib==4.0.0
+oauthlib==4.0.1
 setuptools==84.2.1
 wheel~=0.46.3
 requests==2.33.1
