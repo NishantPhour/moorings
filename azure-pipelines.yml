@@ -73,17 +73,33 @@ stages:
         docker push $(devImageName):moorings_dev_django5_latest
         docker push $(devImageName):moorings_dev_django5_$(tagDate)-$(shortSha)
       displayName: 'Push Dev Image'
-              
+
     # 8. Purge images
+    - script: |
+        docker system prune -af
+      displayName: 'Cleanup Docker space'  
+    
+    # 9. FIXED: Build Dev Image using native Bash
+    - bash: |
+        export DOCKER_BUILDKIT=1
+        docker build \
+          --build-arg IMAGE_TAG="$(tagDate)-$(shortSha)" \
+          --build-arg IMAGE_NAME="$(devImageName)" \
+          -t $(devImageName):moorings_prod_latest \
+          -t $(devImageName):moorings_prod_$(tagDate)-$(shortSha) \
+          -f $(Build.SourcesDirectory)/dockerprod/Dockerfile .
+      displayName: 'Docker Build Dev Image'      
+    
+    # 10. Purge images
     - script: |
         docker system prune -af
       displayName: 'Cleanup Docker space'   
 
-    # 8. Scan image
+    # 11. Scan image
     - bash: |
         mkdir -p "$(Build.ArtifactStagingDirectory)"
         chmod 777 "$(Build.ArtifactStagingDirectory)"
-        docker run --pull always --rm -e DOCKER_IMAGE="$(imageName):$(tagDate)-$(shortSha)" -v "$(Build.ArtifactStagingDirectory):/artifacts" ghcr.io/dbca-wa/docker-apps-dev:security_scan_tools_base_latest  bash -c '
+        docker run --pull always --rm -e DOCKER_IMAGE="$(imageName):moorings_prod_$(tagDate)-$(shortSha)" -v "$(Build.ArtifactStagingDirectory):/artifacts" ghcr.io/dbca-wa/docker-apps-dev:security_scan_tools_base_latest  bash -c '
             /app/scan_image.sh
                 
             cp /tmp/scans/* /artifacts/
