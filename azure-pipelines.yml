@@ -84,11 +84,17 @@ stages:
         export DOCKER_BUILDKIT=1
         docker build \
           --build-arg IMAGE_TAG="$(tagDate)-$(shortSha)" \
-          --build-arg IMAGE_NAME="$(devImageName)" \
-          -t $(devImageName):moorings_prod_latest \
-          -t $(devImageName):moorings_prod_$(tagDate)-$(shortSha) \
+          --build-arg IMAGE_NAME="$(imageName)" \
+          -t $(imageName):moorings_prod_latest \
+          -t $(imageName):moorings_prod_$(tagDate)-$(shortSha) \
           -f $(Build.SourcesDirectory)/dockerprod/Dockerfile .
       displayName: 'Docker Build Prod Image'      
+    
+    # 4. Push Prod Image tags
+    - bash: |
+        docker push $(imageName):moorings_prod_latest
+        docker push $(imageName):moorings_prod_$(tagDate)-$(shortSha)
+      displayName: 'Push Main Image'    
     
     # 10. Purge images
     - script: |
