@@ -1,7 +1,7 @@
 # Prepare the base environment.
 ARG IMAGE_TAG
 ARG IMAGE_NAME
-FROM ghcr.io/dbca-wa/docker-apps-dev:ubuntu_2604_base_python_node as builder_base_moorings
+FROM ghcr.io/dbca-wa/docker-apps-dev:ubuntu_2604_base_python_node26 as builder_base_moorings
 ARG IMAGE_TAG
 ARG IMAGE_NAME
 RUN echo "Building version: $IMAGE_TAG for $IMAGE_NAME"
