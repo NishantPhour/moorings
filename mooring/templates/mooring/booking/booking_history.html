@@ -51,7 +51,7 @@
 
                         <td>
                             {% for bi in bh.invoices %}
-                                <A href='{{ LEDGER_UI_URL }}/ledger/payments/invoice-pdf/{{ bi.invoice_reference }}'><i style="color:red;" class="fa fa-file-pdf-o"></i>&nbsp;{{ bi.invoice_reference }}</A><BR>
+                                <A title='Ledger Payments' href='{{ LEDGER_UI_URL }}/ledger/payments/oracle/payments?invoice_no={{ bi.invoice_reference|urlencode }}' target='_blank'><i class="fa fa-external-link"></i></A>&nbsp;<A href='{{ LEDGER_UI_URL }}/ledger/payments/invoice-pdf/{{ bi.invoice_reference }}'><i style="color:red;" class="fa fa-file-pdf-o"></i>&nbsp;{{ bi.invoice_reference }}</A><BR>
                             {% endfor %}
                         </td>
                     </tr> 
