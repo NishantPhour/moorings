@@ -16,7 +16,7 @@
         <h2>Booking History</h2>
         
         <div class="pull-right">
-            <a class='btn btn-primary' href="{{ LEDGER_UI_URL }}/ledger/payments/oracle/payments?booking_reference=PS{{ booking_id }}" target="_blank">Ledger Payments</a>
+            <a class='btn btn-primary' href="{{ LEDGER_UI_URL }}/ledger/payments/oracle/payments?booking_reference={{ booking_reference|urlencode }}" target="_blank">Ledger Payments</a>
         </div>
 
         <table cellspacing="0" width="100%" id="bookings-table" class="hover table table-striped table-bordered dt-responsive nowrap dataTable no-footer dtr-inline" role="grid" aria-describedby="bookings-table_info">

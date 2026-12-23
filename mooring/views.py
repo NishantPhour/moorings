@@ -3419,6 +3419,7 @@ class ViewBookingHistory(LoginRequiredMixin, TemplateView):
 
         context = {
            'booking_id': booking_id,
+           'booking_reference': settings.MOORING_BOOKING_REF_PREFIX + str(booking_id),
            'booking': booking,
            'booking_history' : booking_history,
            'GIT_COMMIT_DATE' : settings.GIT_COMMIT_DATE,
