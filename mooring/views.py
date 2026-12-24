@@ -3282,6 +3282,7 @@ class BookingSuccessView(UserPassesTestMixin, TemplateView):
 
             was_already_processed = (booking.booking_type == 1)
             context = booking.process_payment_notification()
+            booking.refresh_from_db()
 
             # Grant confirmation/invoice access to any user arriving via the correct UUID URL.
             context['arrived_via_payment'] = True

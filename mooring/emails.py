@@ -406,7 +406,7 @@ def send_booking_confirmation(booking,context_processor):
         print ("SENDING SUCCESS EMAIL")
         sendHtmlEmail([email],subject,context,template,cc,bcc,from_email,template_group,attachments=[('confirmation-PS{}.pdf'.format(booking.id), att.read(), 'application/pdf')])
     booking.confirmation_sent = True
-    booking.save()
+    booking.save(update_fields=['confirmation_sent', 'updated', 'property_cache_stale'])
 
 
 def send_booking_cancelation(booking,request):

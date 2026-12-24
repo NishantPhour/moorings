@@ -48,9 +48,13 @@ class BookingPaymentNotificationView(APIView):
 
             was_already_processed = (booking.booking_type == 1)
             context = booking.process_payment_notification()
+            booking.refresh_from_db()
             # process_payment_notification() is idempotent but send_payment_emails() is not.
-            if not was_already_processed:
-                booking.send_payment_emails(context)
+            try:
+                if not was_already_processed:
+                    booking.send_payment_emails(context)
+            except Exception as e:
+                logger.error(f"Error sending payment emails for booking {booking_token}: {str(e)}", exc_info=True)
 
             return Response({
                 'status': 'success',
